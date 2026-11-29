@@ -237,6 +237,13 @@ cat notes.txt | nativecluster run <model> "summarize this"
   computer's model engine can't download a model in several files yet, it says "This Mac's model engine
   cannot download <model> yet: it comes in <n> files…" and exits 1 with nothing downloaded: tell the person
   NativeCluster on that computer needs an update, and don't try again until it has one.
+- From 0.4.25, qwen3.8:27b, gemma4:26b-a4b and the gemma4:31b models read pictures once their picture reading is on the
+  computer (928 MB for qwen3.8:27b, 1.2 GB for gemma4:31b, beside the model). A computer that downloaded
+  the model before keeps answering text, and a picture to it is refused: "qwen3.8:27b on this cluster
+  doesn't read pictures yet: …". `nativecluster models list` says "no pictures yet" on that computer, and
+  `nativecluster models get <model>` there adds the picture reading alone, to the model already there:
+  nothing else is downloaded, and the model is not replaced. Adding it is the person's choice: ask them
+  before you run it, and never run it to get past a refusal on your own.
 - Before 0.4.21, a model the cluster doesn't have is never downloaded for you: `run` prints the
   `nativecluster models get` line that would get it, with its size and folder, and exits 9. Show the person
   that line, the size and the folder, and run it only when they say to download it.

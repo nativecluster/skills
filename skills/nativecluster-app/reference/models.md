@@ -84,7 +84,8 @@ it, by each model's `facts` in the same answer: `speed` (this Mac's
 measured tokens a second, `null` until it has timed the model) and
 `rating` (a public board's rating, 0-100 against that board's best; with
 `basis: "as_original"` it is an estimate for the smaller copy NativeCluster
-ships). Compare ratings only within one kind and one board, and show a
+ships, and with `basis: "estimate"` a guess for a model no board rates,
+its `note` saying how it was made: show it as estimated). Compare ratings only within one kind and one board, and show a
 `null` speed as not yet known, never as slow. A model in `to_get` may be
 offered too: it is got through `get` like any missing model
 (`ncdev spec hostapi`, "Which model to call").
