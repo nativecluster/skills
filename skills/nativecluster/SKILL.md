@@ -63,7 +63,7 @@ For example, Claude Code on Jane's new Mac mini, Jane there or not:
 
 ```sh
 curl -fsSL https://nativecluster.com/install.sh | sh
-~/.local/bin/nativecluster setup --accept-terms --email jane@acme.com
+~/.local/bin/nativecluster setup --accept-terms --email jane@acme.example
 ~/.local/bin/nativecluster run gemma4:26b-a4b "hi"
 ```
 
@@ -92,7 +92,7 @@ PIN. Inviting people and adding a second Mac also wait for the claim. You never 
 does that, with the PIN.
 
 ```sh
-nativecluster claim --email jane@acme.com
+nativecluster claim --email jane@acme.example
 ```
 
 - It prints a link, good for an hour. NativeCluster sends no email: give the link to your person yourself.
@@ -159,6 +159,8 @@ nativecluster apps open <app>
 - `open` starts NativeCluster on this Mac when it isn't running, and waits until it answers (at most 3
   minutes): exit 0, or 4 if it doesn't answer in time. Commands that say NativeCluster is not running
   (exit 4, `next: start_app`) work once it is open.
+  If the words say NativeCluster on this Mac didn't answer (exit 4, `next: wait`), it is running: wait a
+  moment and try again; don't start it.
 - `quit` quits it as its menu's Quit does, and waits until it, its models' engine and its apps have all
   stopped: exit 0. While model calls run or wait on this Mac it quits nothing and exits 1 (`busy`), saying
   how many and whose. On a main they are often other people's: wait, or ask your person. `quit --now` quits
@@ -187,13 +189,15 @@ nativecluster update install
   says NativeCluster is already up to date, also exit 0. Stopped while it downloads, it installs nothing;
   once it says NativeCluster restarts, the restart goes on without it, and `nativecluster update` says
   where things stand.
-- Only the group's owner or an administrator runs them: you, on a Mac you set up. Each updates the Mac it
-  runs on, never another computer of the cluster: each Mac updates itself.
+- Only the computer's owner, the account it is registered to, runs them (0.4.26 or later; before, the
+  group's owner or an administrator): you, on a Mac you set up. Each updates the Mac it runs on, never
+  another computer of the cluster: each Mac updates itself.
 - Never update it with Homebrew or by replacing the app yourself.
 - `nativecluster update --candidate` and `nativecluster update install --candidate` (0.4.22 or later) are
   the same for a test build of the next release, when NativeCluster puts one up for testing: only when your
-  person asks you to try one. A test build never installs by itself, and only one newer than the Mac's
-  installs; once the release is out, the Mac goes on with the releases as before.
+  person asks you to try one, and from 0.4.26 only when the Mac's owner is one of the cluster's owners or
+  administrators. A test build never installs by itself, and only one newer than the Mac's installs; once
+  the release is out, the Mac goes on with the releases as before.
 
 ## Use the models from code on this Mac
 
@@ -292,11 +296,12 @@ command…**, else at `/Applications/NativeCluster.app/Contents/Resources/ncdev`
 administrators and Developers install and publish apps of their own.
 
 To try an app you are making on this Mac (NativeCluster 0.4.22 or later), `nativecluster apps test <its
-folder>` packages it, installs it here, local, for this Mac's owner alone, through NativeCluster's Testing
-folder, as `ncdev install` does, and prints the app's id, its package's sha256 and where it opens. A `.zip`
-from `ncdev package` works too. The Testing folder is off until the person turns it on in NativeCluster's
-window (Settings, This Mac): if it says so (exit 1, `testing_folder_off`), tell the person where, and never
-try to turn it on yourself.
+folder>` packages it, installs it here, local, for the person signed in at this terminal alone, as **Upload
+App** on Apps does and as `ncdev install` does, and prints the app's id, its package's sha256 and where it
+opens. A `.zip` from `ncdev package` works too. Only an owner, an administrator or a Developer can install
+one: if it is refused (exit 1, `not_installed`), say why in its words and stop there. It downloads no model:
+it names the ones the app needs that are not here, and `nativecluster models get` downloads one only when your
+person chooses it.
 
 Give an app to the whole group only when your person asks, with `nativecluster apps publish <app>`; never on
 your own initiative. Publishing lets it in for everyone, its internet included. From an owner's or

@@ -336,26 +336,20 @@ refuses a bigger one; Hermes, the largest app so far, is about 480 MB in
 
 - **Install it on this Mac yourself:** `ncdev install <dir>` (or, from
   NativeCluster 0.4.22, `nativecluster apps test <dir>`, the same, which
-  also takes a `.zip` from `ncdev package`) packages the
-  app and puts it, whole, into NativeCluster's testing folder
-  (`~/NativeCluster/Testing`). The NativeCluster app on this Mac installs it
-  as a local app, for this Mac's owner only, and answers in
-  `<id>.result.json` beside it, which either waits for and prints:
-  `ok`, `app_id`, `sha256` (the package it took), `address` (where the app
-  opens in NativeCluster's window on this Mac), or `error` (why not, in
-  words). Never ask the user to upload the zip; install it this way. Only
-  the group's owners, administrators and Developers can install apps of
-  their own: if the result says so, tell the user and stop there, never
-  work around it. The folder is off on each Mac until the user turns it on
-  there (from 0.4.15), in NativeCluster's own window: Settings, Account,
-  This Mac, Install apps dropped in the Testing folder. If the result says
-  the Testing folder is off, tell the user where to turn it on and wait for
-  them, then install again; never try to turn it on yourself
-  (`nativecluster apps test` exits 1 with `testing_folder_off` then). If the user's
-  NativeCluster has no testing folder yet (before 0.3.1), say so and stop
-  at the package. `ncdev install -watch` installs again
-  on every change, keeping the app's data. Installed, the app is local,
-  shown as Testing under Development on the Apps page: nobody else has it.
+  also takes a `.zip` from `ncdev package`) packages the app and installs
+  it on this Mac, as Upload App on NativeCluster's Apps does, for the
+  person signed in at this terminal alone (`nativecluster login` signs
+  them in), and prints its answer: `ok`, `app_id`, `sha256` (the package
+  it took), `address` (where the app opens in NativeCluster's window on
+  this Mac), or `error` (why not, in words).
+  Never ask the user to upload the zip; install it this way. Only the
+  group's owners, administrators and Developers can install apps of their
+  own: if the answer says so, tell the user and stop there, never work
+  around it. It downloads no model: it names the models the app needs
+  that are not on this Mac, and the user decides whether to get each.
+  `ncdev install -watch` installs again on every change, keeping the app's
+  data. Installed, the app is local, under Only on this computer · not
+  published on the Apps page: nobody else has it.
 - **Give it to the group:** only when the user asks, with
   `nativecluster apps publish <app>` (NativeCluster 0.4.22 or later); never on
   your own initiative. Publishing lets the app in for everyone in the group,

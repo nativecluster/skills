@@ -374,11 +374,18 @@ firing's work.
   `{"code", "words"}` (`words` to show the person). `409` `no_main` means
   this computer is the main or has none: keep the work yourself. `503`
   `away` means the main is out of reach: keep it and hand it over again
-  later, since the host keeps no copy. The others are `404`
-  `app_not_on_main`, `403` (the main refused the computer or the person),
-  and `413` `too_large`. `ncdev spec hostapi`, "Handing the main something
-  to keep", has the whole table; in Python, the kit's
-  `host().hand_to_main(payload)` raises `Away` and `NoMain`.
+  later, since the host keeps no copy. The same JSON handed again after
+  `away` or a failure reaches the main's copy once: the host sends it
+  under the id it gave the first, and the answer is the main copy's first
+  one (from the NativeCluster after 0.4.26; nothing to do in the app).
+  `409` `outcome_unknown` means it was sent before and whether the main's
+  copy took it is not known: look at the main copy's own list before
+  handing it again, unless taking it twice is harmless. The others are
+  `404` `app_not_on_main`, `403` (the main refused the computer or the
+  person), and `413` `too_large`. `ncdev spec hostapi`, "Handing the main
+  something to keep", has the whole table; in Python, the kit's
+  `host().hand_to_main(payload)` raises `Away`, `NoMain` and
+  `OutcomeUnknown`.
 - **The beat:** while it runs, an app with triggers gets `POST
   /nc/v1/tick` every 15 seconds, for upkeep that needs no firing (a paused
   unit whose pause ended). Answer it, or answer 404.
