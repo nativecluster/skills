@@ -1,12 +1,17 @@
 {
   "name": "nativecluster",
+  "displayName": "NativeCluster",
   "version": "0.4.35",
   "description": "Set up and use NativeCluster, and build apps for it: private AI on a team's own Macs, with one OpenAI-compatible endpoint, sign-in and roles.",
   "author": {
     "name": "NativeCluster by Ederworks",
     "url": "https://www.nativecluster.com"
   },
-  "homepage": "https://www.nativecluster.com/docs",
+  "homepage": "https://www.nativecluster.com/?ref=claude-directory",
+  "documentationUrl": "https://www.nativecluster.com/docs?ref=claude-directory",
+  "supportUrl": "https://www.nativecluster.com/contact",
+  "privacyPolicyUrl": "https://www.nativecluster.com/privacy",
+  "termsOfServiceUrl": "https://www.nativecluster.com/terms",
   "repository": "https://github.com/nativecluster/skills",
   "license": "Apache-2.0",
   "keywords": ["local-llm", "self-hosted", "openai-compatible", "apple-silicon", "mac"]
