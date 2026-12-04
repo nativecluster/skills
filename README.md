@@ -1,17 +1,16 @@
 # NativeCluster skills
 
-Skills that teach a coding agent to set up and use [NativeCluster](https://www.nativecluster.com), and to
+Skills that teach a coding agent to set up and use [NativeCluster](https://www.nativecluster.com/?ref=skills-repo), and to
 build apps for it. NativeCluster is a free Mac app that runs open AI models on a team's own Macs and gives
 every person, app and agent one OpenAI-compatible endpoint, with sign-in and roles. Macs with Apple silicon,
 macOS 13 or later.
 
 ## Install NativeCluster
 
-```sh
-curl -fsSL https://nativecluster.com/install.sh | sh
-```
+Use the install line on NativeCluster's [install page](https://www.nativecluster.com/docs/install?ref=skills-repo), as the page gives it.
+It checks the download's SHA-256, our team's signature and Apple's notarization before it copies anything.
 
-or with Homebrew:
+Or with Homebrew:
 
 ```sh
 brew install --cask nativecluster/tap/nativecluster
@@ -40,11 +39,11 @@ These are the same files, byte for byte, as the release named in `.claude-plugin
 They are instructions for your agent, with no code of their own: no hooks, no MCP servers, no scripts.
 What they tell the agent to run, fetch or send:
 
-- **Install NativeCluster, only with your OK.** The install line above downloads NativeCluster from
+- **Install NativeCluster, only with your OK.** The install line on the install page downloads NativeCluster from
   updates.nativecluster.com, and checks its SHA-256, our team's signature and Apple's notarization
   before it copies anything. It never uses sudo. Homebrew, with your OK, installs the same release.
 - **The `nativecluster` and `ncdev` commands on your Mac.** They talk to NativeCluster on this Mac, which
-  reaches our servers only for what its [Privacy Policy](https://www.nativecluster.com/privacy) lists,
+  reaches our servers only for what its [Privacy Policy](https://www.nativecluster.com/privacy?ref=skills-repo) lists,
   such as signing in, model downloads and updates.
 - **Model calls to `http://localhost:8487/v1`,** NativeCluster's local address. They run on your own
   Macs, never on a hosted AI service, and never reach us.
