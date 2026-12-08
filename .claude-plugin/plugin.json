@@ -1,7 +1,7 @@
 {
   "name": "nativecluster",
   "displayName": "NativeCluster",
-  "version": "0.4.39",
+  "version": "0.4.43",
   "description": "Set up and use NativeCluster, and build apps for it: private AI on a team's own Macs, with one OpenAI-compatible endpoint, sign-in and roles.",
   "author": {
     "name": "NativeCluster by Ederworks",
