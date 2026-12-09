@@ -13,7 +13,7 @@ first. Today's kinds:
 |---|---|---|
 | `chat` | writing, translating, summarizing, answering, extracting | Gemma and Qwen models, several sizes |
 | `embedding` | vectors for search and retrieval | `nomic-embed-text` |
-| `transcription` | speech to text | Whisper |
+| `transcription` | speech to text | Cohere Transcribe first, for its fourteen languages, and Whisper for every language |
 | `diarization` | who spoke when in a recording | pyannote's community-1, where the Mac's engine runs it |
 
 **Text to speech** and **images** come on Macs whose engine runs them
@@ -69,7 +69,7 @@ quality. Then, only with evidence:
 | A local model server's own routes (`/api/generate`, `/api/chat`), any local chat model | `kind=chat` through the host, by task |
 | OpenAI, Anthropic, any hosted model | `kind=chat` through the host; remove the client |
 | sentence-transformers, MiniLM, any embedding model | `kind=embedding` (`nomic-embed-text`); vectors change, so re-index |
-| Whisper, faster-whisper, WhisperX | `kind=transcription`, `verbose_json` with `timestamp_granularities[]=word` for word times (the words come without punctuation: take it from the segment's text) |
+| Whisper, faster-whisper, WhisperX | `kind=transcription`, sending the recording's `language` (a model given none guesses it, and guesses short clips badly); pick within `models` one that hears it: a model whose `facts` name `languages` hears only those, one that names none hears every language. `verbose_json` with `timestamp_granularities[]=word` for word times (the words come without punctuation: take it from the text); time by `words`, since a model may give one segment for the whole recording |
 | pyannote, WhisperX's diarization, any speaker diarization | `kind=diarization`, an optional task (`"ability": "diarization"`): the whole recording in one call to `/v1/audio/diarizations`, with `num_speakers` or `min_speakers`/`max_speakers` when known |
 | Kokoro, Piper, any text-to-speech | `kind=tts` (`kokoro:82m`), an optional task: its voices and formats come from the answer |
 | Stable Diffusion, any image model | `kind=image` (`flux2-klein:4b`), an optional task: its sizes come from the answer |
@@ -86,9 +86,14 @@ measured tokens a second, `null` until it has timed the model) and
 `basis: "as_original"` it is an estimate for the smaller copy NativeCluster
 ships, and with `basis: "estimate"` a guess for a model no board rates,
 its `note` saying how it was made: show it as estimated). Compare ratings only within one kind and one board, and show a
-`null` speed as not yet known, never as slow. A model in `to_get` may be
-offered too: it is got through `get` like any missing model
-(`ncdev spec hostapi`, "Which model to call").
+`null` speed as not yet known, never as slow. A transcription model's
+`facts` may name `languages` (ISO 639-1 codes), the only languages it
+hears; none named means every language: pick one that hears the
+recording's language, and send that `language` with the call. A model in `to_get` may be
+offered too, beside the one the app runs: from NativeCluster 0.4.47 its
+`facts.get.page` is NativeCluster's sheet to download it, like the answer's
+`get` when nothing here does the task (`ncdev spec hostapi`, "Which model to
+call").
 
 ## Sizing long work
 
