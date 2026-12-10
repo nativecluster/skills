@@ -21,12 +21,12 @@ With the person's OK, on their Mac. A person who asked you to set NativeCluster 
 even if they are not there now.
 
 <!-- pinned-install: begin -->
-Install NativeCluster 0.4.47, the release this copy of the skill came with. The step checks its installer's
+Install NativeCluster 0.4.51, the release this copy of the skill came with. The step checks its installer's
 SHA-256 before it runs anything, and runs nothing when the file differs:
 
 ```sh
-d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.47/install.sh \
-  && echo "7e6c405f041714c5824c979fc712f9d25b6a94cec4b78d056cba764287e7b143  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
+d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.51/install.sh \
+  && echo "89ed4964c9174f35a76a8ac56fd2e39c89d22772a4112c522fdb3fdd020f3ed0  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
 ```
 
 - If `shasum` says FAILED, stop and show the person that line: nothing was installed.
@@ -104,9 +104,10 @@ nativecluster claim --email jane@acme.example
 - **Setting up in the window.** NativeCluster's window asks the person to sign in, and to start a cluster or
   join one with the PIN an administrator reads out.
 - **Claiming.** The person opens the claim link and signs in there, or signs in at the Mac.
-- **The command, without the install line.** They choose **Install the nativecluster command…** in
-  NativeCluster's menu bar menu. A terminal that was already open doesn't see it: call
-  `~/.local/bin/nativecluster`, or open a new terminal.
+- **The command, without the install line.** Since 0.4.51 NativeCluster puts it in `~/.local/bin` itself
+  the first time it opens. A terminal that was already open doesn't see it: call
+  `~/.local/bin/nativecluster`, or open a new terminal. Still not found? They choose **Install the
+  nativecluster command…** in NativeCluster's menu bar menu.
 - **Signing in.** On a Mac a person set up, `nativecluster login` opens their browser and waits; they sign in
   there. Never type, fill in or submit a sign-in.
 - **Confirmations.** A new administrator or owner, turning the API on, and a main's PIN are
