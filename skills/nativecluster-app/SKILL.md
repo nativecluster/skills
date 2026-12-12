@@ -25,7 +25,8 @@ that it keeps **the contract**, and `ncdev check` proves it does.
 
 You need `ncdev`, NativeCluster's tool for building apps, which comes with
 NativeCluster (0.4.19 and later): `ncdev` on the PATH once the person has
-chosen **Install the nativecluster command…** in NativeCluster's menu, else
+chosen **Install** beside **nativecluster command** in NativeCluster's
+Settings, This Mac, else
 `/Applications/NativeCluster.app/Contents/Resources/ncdev`. Everything exact
 comes from it, never from memory:
 

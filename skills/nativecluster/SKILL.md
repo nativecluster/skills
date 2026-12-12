@@ -21,12 +21,12 @@ With the person's OK, on their Mac. A person who asked you to set NativeCluster 
 even if they are not there now.
 
 <!-- pinned-install: begin -->
-Install NativeCluster 0.4.51, the release this copy of the skill came with. The step checks its installer's
+Install NativeCluster 0.4.55, the release this copy of the skill came with. The step checks its installer's
 SHA-256 before it runs anything, and runs nothing when the file differs:
 
 ```sh
-d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.51/install.sh \
-  && echo "89ed4964c9174f35a76a8ac56fd2e39c89d22772a4112c522fdb3fdd020f3ed0  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
+d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.55/install.sh \
+  && echo "01baa4523ce84de3191653de4402f90b65c759b9bcb7ada1da438cbc12ad471b  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
 ```
 
 - If `shasum` says FAILED, stop and show the person that line: nothing was installed.
@@ -106,8 +106,8 @@ nativecluster claim --email jane@acme.example
 - **Claiming.** The person opens the claim link and signs in there, or signs in at the Mac.
 - **The command, without the install line.** Since 0.4.51 NativeCluster puts it in `~/.local/bin` itself
   the first time it opens. A terminal that was already open doesn't see it: call
-  `~/.local/bin/nativecluster`, or open a new terminal. Still not found? They choose **Install the
-  nativecluster command…** in NativeCluster's menu bar menu.
+  `~/.local/bin/nativecluster`, or open a new terminal. Still not found? They choose **Install** beside
+  **nativecluster command** in NativeCluster's Settings, This Mac.
 - **Signing in.** On a Mac a person set up, `nativecluster login` opens their browser and waits; they sign in
   there. Never type, fill in or submit a sign-in.
 - **Confirmations.** A new administrator or owner, turning the API on, and a main's PIN are
@@ -286,9 +286,10 @@ every agent that works on the project uses the cluster.
 ## Build an app for the cluster
 
 Use the nativecluster-app skill, which NativeCluster puts beside this one. It works with `ncdev`,
-NativeCluster's tool for building apps: on the PATH once the person has chosen **Install the nativecluster
-command…**, else at `/Applications/NativeCluster.app/Contents/Resources/ncdev`. Only a group's owners,
-administrators and Developers install and publish apps of their own.
+NativeCluster's tool for building apps: on the PATH once the person has chosen **Install** beside **nativecluster
+command** in NativeCluster's Settings, This Mac, else at
+`/Applications/NativeCluster.app/Contents/Resources/ncdev`. Only a group's owners, administrators and Developers
+install and publish apps of their own.
 
 To try an app you are making on this Mac (NativeCluster 0.4.22 or later), `nativecluster apps test <its
 folder>` packages it, installs it here, local, for the person signed in at this terminal alone, as **Upload
