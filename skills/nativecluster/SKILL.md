@@ -21,12 +21,12 @@ With the person's OK, on their Mac. A person who asked you to set NativeCluster 
 even if they are not there now.
 
 <!-- pinned-install: begin -->
-Install NativeCluster 0.4.55, the release this copy of the skill came with. The step checks its installer's
+Install NativeCluster 0.4.56, the release this copy of the skill came with. The step checks its installer's
 SHA-256 before it runs anything, and runs nothing when the file differs:
 
 ```sh
-d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.55/install.sh \
-  && echo "01baa4523ce84de3191653de4402f90b65c759b9bcb7ada1da438cbc12ad471b  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
+d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.56/install.sh \
+  && echo "2ce4f742bd0000ca32406f0f0738586d84464854b573c1fb9aee36b88df868a2  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
 ```
 
 - If `shasum` says FAILED, stop and show the person that line: nothing was installed.
@@ -228,8 +228,7 @@ cat notes.txt | nativecluster run <model> "summarize this"
 - Models are large (often 5 to 60 GB) and take minutes to download. If your command times out, the download
   goes on: run the same `run` again and it waits for that download. `--no-get` never downloads: it prints
   the `nativecluster models get` line, with the size and the folder, and exits 9.
-- A model may come in several files (NativeCluster 0.4.23 or later): deepseek-v4-flash:0731 comes in four,
-  136.7 GB, and needs a Mac with 192 GB of memory or two Macs joined by Thunderbolt.
+- A model may come in several files (NativeCluster 0.4.23 or later): qwen4:35b-a3b comes in two.
   `nativecluster models get <model>` downloads the whole set, every file checked against NativeCluster's
   catalog, and the model is there only once every file has landed; `nativecluster models list` shows it as
   one download. Where a
