@@ -21,12 +21,12 @@ With the person's OK, on their Mac. A person who asked you to set NativeCluster 
 even if they are not there now.
 
 <!-- pinned-install: begin -->
-Install NativeCluster 0.4.56, the release this copy of the skill came with. The step checks its installer's
+Install NativeCluster 0.4.57, the release this copy of the skill came with. The step checks its installer's
 SHA-256 before it runs anything, and runs nothing when the file differs:
 
 ```sh
-d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.56/install.sh \
-  && echo "2ce4f742bd0000ca32406f0f0738586d84464854b573c1fb9aee36b88df868a2  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
+d=$(mktemp -d) && curl -fsSL -o "$d/install.sh" https://updates.nativecluster.com/0.4.57/install.sh \
+  && echo "3624336dab4ccfdd889e7e9387fe32ecf16830ec7c493cbd44f0ce028905bb87  $d/install.sh" | shasum -a 256 -c - && sh "$d/install.sh"
 ```
 
 - If `shasum` says FAILED, stop and show the person that line: nothing was installed.
